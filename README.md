@@ -6,6 +6,8 @@ Software Persona staj programı · Web Geliştirme / JavaScript projesi.
 
 Kaynak kod: [GitHub · Bylgia/kitapligim](https://github.com/Bylgia/kitapligim)
 
+Canlı uygulama: **[kitapligim-bylgia.netlify.app](https://kitapligim-bylgia.netlify.app/)**
+
 ![Kitaplığım masaüstü görünümü](docs/yeni-tasarim.png)
 
 ## Özellikler
@@ -96,6 +98,14 @@ npm test
 
 Son doğrulama ve kapsam: [Test raporu](docs/test-raporu.md).
 
+11 Aralık 2026: dört test hem yerel üretim paketinde hem de canlı Netlify adresinde başarılı oldu. Canlı siteyi ayrı bir tarayıcı profiliyle test etmek için:
+
+```powershell
+$env:TEST_BASE_URL = "https://kitapligim-bylgia.netlify.app"
+$env:PLAYWRIGHT_CHANNEL = "msedge"
+npm test
+```
+
 ## Üretim derlemesi ve yayın
 
 ```sh
@@ -106,6 +116,8 @@ npm run preview
 Yayın dosyaları `dist/` klasörüne çıkar. Preview adresi terminalde görünür.
 
 Netlify ayarları `netlify.toml` içinde hazırdır: build komutu `npm run build`, yayın klasörü `dist`, Node.js sürümü `22`. Depo bağlandıktan sonra Netlify bu dosyayı kullanabilir. Alternatif olarak yalnızca `dist` içeriği manuel yayınlanabilir.
+
+Mevcut site Netlify CLI ile yayımlanmıştır. GitHub'a push yapmak otomatik yayın başlatmaz. Yetkili hesapta projeyi Netlify'a bağlayıp `npx netlify-cli deploy --prod` ile yeniden yayımlayabilirsiniz. Bu projedeki `dist` ve `.netlify` klasörleri Git'e dahil edilmez.
 
 Kaynak: [Netlify Vite yayın rehberi](https://docs.netlify.com/build/frameworks/framework-setup-guides/vite/).
 
@@ -135,6 +147,6 @@ Puan isteğe bağlıdır. Kitap Bitirdim dışındaki bir duruma kaydedilirse pu
 | Silme | Kitap kartındaki Sil işlemi |
 | Ekran görüntüsü | docs klasöründeki PNG dosyaları |
 | Public GitHub | [Bylgia/kitapligim](https://github.com/Bylgia/kitapligim) |
-| Canlı yayın | Netlify hesabının CLI yetkilendirmesi tamamlanınca eklenecek |
+| Canlı yayın | [Kitaplığım · Netlify](https://kitapligim-bylgia.netlify.app/) |
 
 Arama, filtreleme ve yıldız puanlama yönergeye ek özelliklerdir.

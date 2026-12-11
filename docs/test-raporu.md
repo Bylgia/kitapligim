@@ -13,6 +13,10 @@ Sürüm: **1.0.0** · Doğrulama tarihi: **11 Aralık 2026**
 
 **4 test başarılı, 0 başarısız.** Derleme başarılı.
 
+## Canlı yayın doğrulaması
+
+11 Aralık 2026 tarihinde [canlı Netlify sitesi](https://kitapligim-bylgia.netlify.app/) üzerinde aynı dört senaryo tekrar çalıştırıldı: **4 başarılı, 0 başarısız**. Site giriş yapmadan erişilebilir ve ana sayfa HTTP 200 yanıtı veriyor. Senaryolar yeni ve geçici tarayıcı profilleri kullanır; gerçek kullanıcı kayıtlarını değiştirmez.
+
 | Senaryo | Doğrulanan davranış |
 | --- | --- |
 | Kitap işlemleri | Ekleme, listeleme, düzenleme, silme; arama, filtreleme ve yenileme sonrası kalıcılık |
@@ -40,4 +44,4 @@ Playwright Chromium kullanmak için önce `npx playwright install chromium` çal
 
 ## Sınırlar
 
-Bu doğrulama Edge/Chromium ve yerel üretim önizlemesinde yapıldı. Firefox, Safari ve canlı barındırma bu raporda doğrulanmış sayılmaz. Yayın tamamlandığında canlı URL üzerinde ayrıca temel kullanım kontrolü yapılmalıdır.
+Bu doğrulama Edge/Chromium ile yerel üretim önizlemesinde ve canlı Netlify adresinde yapıldı. Firefox ve Safari bu raporda doğrulanmış sayılmaz.

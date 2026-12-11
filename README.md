@@ -4,6 +4,8 @@ React ve JavaScript ile geliştirilmiş kişisel kitap takip uygulaması. Kitapl
 
 Software Persona staj programı · Web Geliştirme / JavaScript projesi.
 
+Kaynak kod: [GitHub · Bylgia/kitapligim](https://github.com/Bylgia/kitapligim)
+
 ![Kitaplığım masaüstü görünümü](docs/yeni-tasarim.png)
 
 ## Özellikler
@@ -132,6 +134,7 @@ Puan isteğe bağlıdır. Kitap Bitirdim dışındaki bir duruma kaydedilirse pu
 | Güncelleme | Kitap bilgileri ve okuma durumu |
 | Silme | Kitap kartındaki Sil işlemi |
 | Ekran görüntüsü | docs klasöründeki PNG dosyaları |
-| Public GitHub ve canlı yayın | Yayın sonrasında bağlantılar eklenecek |
+| Public GitHub | [Bylgia/kitapligim](https://github.com/Bylgia/kitapligim) |
+| Canlı yayın | Netlify hesabının CLI yetkilendirmesi tamamlanınca eklenecek |
 
 Arama, filtreleme ve yıldız puanlama yönergeye ek özelliklerdir.

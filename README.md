@@ -2,9 +2,6 @@
 
 React ve JavaScript ile geliştirilmiş kişisel kitap takip uygulaması. Kitaplarınızı ekleyin, okuma durumlarını takip edin ve bitirdiğiniz kitapları puanlayın.
 
-Software Persona staj programı · Web Geliştirme / JavaScript projesi.
-
-Kaynak kod: [GitHub · Bylgia/kitapligim](https://github.com/Bylgia/kitapligim)
 
 Canlı uygulama: **[kitapligim-bylgia.netlify.app](https://kitapligim-bylgia.netlify.app/)**
 
@@ -19,6 +16,8 @@ Canlı uygulama: **[kitapligim-bylgia.netlify.app](https://kitapligim-bylgia.net
 - Bitirilen kitaplara isteğe bağlı **1-5 yıldız** verme; puanı değiştirme veya kaldırma.
 - Kitap sayıları, mobil ekranlara uyum ve klavyeyle kullanım.
 - LocalStorage ile sayfa yenilendikten sonra da kayıtların korunması.
+- Kitap adı ve yazara göre Open Library'den otomatik kapak bulma; eski kitaplarda da çalışır.
+- Kapak önbelleği, servis/görsel hatasında çizimle devam etme ve yeniden arama.
 - Bozuk kayıt veya depolama hatasında anlaşılır hata mesajları.
 
 ## Kullanılan teknolojiler
@@ -30,9 +29,10 @@ Canlı uygulama: **[kitapligim-bylgia.netlify.app](https://kitapligim-bylgia.net
 | Pure CSS | Koyu tema, kitap kapakları ve responsive düzen |
 | Vite 8 | Geliştirme sunucusu ve üretim derlemesi |
 | LocalStorage | Tarayıcıda kalıcı kayıt |
+| Open Library API | Kitap kapağı arama ve görseller |
 | Playwright | Gerçek tarayıcıda işlev testleri |
 
-Arayüz [Letterboxd](https://letterboxd.com/) sitesinin koyu teması ve kapak odaklı düzeninden ilham alır. Marka işareti ve CSS ile çizilen kapaklar bu projeye aittir. Kapaklar gerçek yayıncı kapakları değildir.
+Arayüz [Letterboxd](https://letterboxd.com/) sitesinin koyu teması ve kapak odaklı düzeninden ilham alır. Gerçek kapaklar [Open Library](https://openlibrary.org/) üzerinden yüklenir; bulunamazsa veya servis çalışmazsa projeye ait CSS kapak çizimi kullanılır. Kapak farklı bir baskıya veya dile ait olabilir; belirli bir ISBN/baskı seçimi yapılmaz.
 
 ## Kurulum ve çalıştırma
 
@@ -64,9 +64,11 @@ src/
   Components/          BookForm ve BookCard bileşenleri
   Pages/               Kitaplık ekranı ve kitap işlemleri
   Interfaces/          JSDoc kitap veri açıklaması ve okuma durumları
+  services/            Kapak araması, istek kuyruğu ve önbellek
   main.jsx             React başlangıç noktası
   styles.css           Tasarım ve mobil görünüm
 tests/                 Playwright tarayıcı senaryoları
+scripts/               Gerçek kapaklarla ekran görüntüsü hazırlığı
 docs/                  Kullanım kılavuzu, test raporu ve ekran görüntüleri
 netlify.toml           Yayın ayarları
 ```
@@ -98,7 +100,7 @@ npm test
 
 Son doğrulama ve kapsam: [Test raporu](docs/test-raporu.md).
 
-11 Aralık 2026: dört test hem yerel üretim paketinde hem de canlı Netlify adresinde başarılı oldu. Canlı siteyi ayrı bir tarayıcı profiliyle test etmek için:
+1.1.0 sürümünde CRUD ve kapak davranışlarını kapsayan 11 tarayıcı testi bulunur. Kapak testleri dış servis yanıtlarını kontrol ederek başarı, sonuç bulunamaması, yanlış eşleşme, ağ/HTTP hatası, görsel hatası, önbellek ve istek birleştirme durumlarını doğrular. Gerçek servis ayrıca ekran görüntüleri hazırlanırken kontrol edilir. Canlı siteyi ayrı bir tarayıcı profiliyle test etmek için:
 
 ```powershell
 $env:TEST_BASE_URL = "https://kitapligim-bylgia.netlify.app"
@@ -129,9 +131,21 @@ Kaynak: [Netlify Vite yayın rehberi](https://docs.netlify.com/build/frameworks/
 
 Ekran görüntüleri örnek kitaplarla alınmıştır. Uygulama ilk açıldığında boş bir kitaplık gösterir.
 
+Görüntüleri yeniden oluşturmak için önce uygulamayı çalıştırın; ardından ayrı terminalde `npm run screenshots` kullanın. Edge için `PLAYWRIGHT_CHANNEL=msedge`, canlı site için `SCREENSHOT_BASE_URL=https://kitapligim-bylgia.netlify.app` ayarlanabilir. Bu komut geçici tarayıcı profili ve örnek veriler kullanır; kişisel kayıtları değiştirmez.
+
+## İnternetten kitap kapakları
+
+Kitap eklendiğinde veya eski bir kitap görüntülendiğinde başlık ve yazarla Open Library Search API sorgulanır. Türkçe baskılar tercih edilir. Başlıkla eşleşmeyen sonuçlar kullanılmaz. Bulunan görsel doğrudan Open Library Covers API üzerinden gösterilir. Kapak bulunması, baskı ve dil doğruluğu katalog kapsamına bağlıdır.
+
+Başarılı aramalar 7 gün, sonuç bulunamayan aramalar 1 gün önbelleğe alınır. En fazla 100 kayıt tutulur. Aynı kitabın eşzamanlı aramaları birleştirilir; farklı aramalar yaklaşık saniyede bir olacak şekilde sıraya alınır. Arama 8 saniye, görsel yükleme 10 saniye ile sınırlandırılmıştır. Hata durumunda kitap işlemleri kullanılmaya devam eder; **Kapağı yeniden ara** ile tekrar denenebilir.
+
+Kapak bilgileri `kitapligim.covers.v1` anahtarında, kitaplar ve puanlar ise ayrı `kitapligim.books.v1` anahtarında tutulur. Kitap adı veya yazar değişince yeni kapak aranır. API'ye yalnızca aranan kitap adı ve yazar gönderilir; okuma durumu ve puan gönderilmez. API anahtarı veya backend gerekmez.
+
+Kaynaklar: [Search API](https://openlibrary.org/dev/docs/api/search), [Covers API](https://openlibrary.org/dev/docs/api/covers), [kullanım ve istek sınırları](https://openlibrary.org/developers/api).
+
 ## Veri ve kapsam
 
-Kayıtlar kullanılan tarayıcıya ve site adresine özeldir; cihazlar arasında eşitlenmez. Yerel adreste eklenen kitaplar canlı siteye otomatik aktarılmaz. Tarayıcı verileri temizlenirse kitap kayıtları kaybolabilir. Hesap sistemi, backend, dış kitap API'si ve kapak yükleme özelliği bulunmaz.
+Kayıtlar kullanılan tarayıcıya ve site adresine özeldir; cihazlar arasında eşitlenmez. Yerel adreste eklenen kitaplar canlı siteye otomatik aktarılmaz. Tarayıcı verileri temizlenirse kitap kayıtları kaybolabilir. Hesap sistemi, backend ve kullanıcı tarafından kapak yükleme özelliği bulunmaz. Dış API yalnızca kapak bulmak ve göstermek için kullanılır.
 
 Puan isteğe bağlıdır. Kitap Bitirdim dışındaki bir duruma kaydedilirse puanı kaldırılır. Önceden oluşturulmuş puansız kitaplar desteklenir. Bozuk kayıt tespit edilirse mevcut verinin üzerine yazılmaz.
 
@@ -149,4 +163,4 @@ Puan isteğe bağlıdır. Kitap Bitirdim dışındaki bir duruma kaydedilirse pu
 | Public GitHub | [Bylgia/kitapligim](https://github.com/Bylgia/kitapligim) |
 | Canlı yayın | [Kitaplığım · Netlify](https://kitapligim-bylgia.netlify.app/) |
 
-Arama, filtreleme ve yıldız puanlama yönergeye ek özelliklerdir.
+Arama, filtreleme, yıldız puanlama ve internetten kapak bulma yönergeye ek özelliklerdir.

@@ -117,7 +117,7 @@ export default function LibraryPage() {
           <aside><BookForm key={editingBook?.id ?? 'new'} book={editingBook} onSave={saveBook} onCancel={() => setEditingBook(null)} /></aside>
         </div>
       </main>
-      <footer><span>Kitaplığım <span className="footer-divider">/</span> Kişisel okuma günlüğü</span><span>Kitapların bu tarayıcıda saklanır.</span></footer>
+      <footer><span>Kitaplığım <span className="footer-divider">/</span> Kişisel okuma günlüğü</span><span>Kapaklar: <a href="https://openlibrary.org/" target="_blank" rel="noreferrer">Open Library</a><span className="footer-divider">/</span>Kitapların bu tarayıcıda saklanır.</span></footer>
     </div>
   );
 }

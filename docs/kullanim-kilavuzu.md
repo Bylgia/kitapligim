@@ -10,6 +10,8 @@ Kitap adı en fazla 120, yazar adı en fazla 100 karakter olabilir. Boş veya ya
 
 ## Listeleme ve arama
 
+Kitap kapakları kitap adı ve yazara göre internetten otomatik aranır. Önceden eklediğiniz kitaplar için de ayrıca işlem yapmanız gerekmez. Katalogda kapak bulunmazsa veya internet bağlantısı çalışmazsa çizilmiş kapak görünür; kitabınız ve puanınız korunur. **Kapağı yeniden ara** düğmesiyle tekrar deneyebilirsiniz. Kitap adı/yazarı doğru yazmak eşleşmeye yardımcı olur. Kapak başka bir baskıya veya dile ait olabilir.
+
 Raf sekmelerinden veya durum filtresinden kitapları okuma durumuna göre daraltabilirsiniz. Arama kutusu hem kitap adında hem yazar adında arar. Arama ile durum filtresi birlikte çalışır. **Tüm kitaplar** sekmesi durum filtresini kaldırır; arama metnini temizlemek için arama kutusunu boşaltın.
 
 ## Düzenleme ve puanlama
@@ -30,6 +32,8 @@ Kitap kartındaki **Sil** düğmesi ilgili kitabı kaldırır. Silme işlemi kay
 Kayıtlar tarayıcının LocalStorage alanında saklanır. Aynı adresi aynı tarayıcıda tekrar açtığınızda kitaplarınız görünür. Başka cihaz, tarayıcı veya adreste aynı kitaplık otomatik görünmez. Yerel geliştirme adresindeki kitaplar canlı siteye aktarılmaz.
 
 Tarayıcı verilerini temizlemek kayıtları kaldırabilir. Uygulama kaydetme hatasında başarı mesajı göstermez. Bozuk veya erişilemeyen kayıt bulunursa mevcut kayıtların üzerine yazmaz ve hata mesajı gösterir.
+
+Kapak araması için kitap adı ve yazar Open Library'ye gönderilir. Okuma durumu ve puan gönderilmez. Kapak önbelleği kitap kayıtlarından ayrıdır; önbelleğin bozuk veya dolu olması kitapları silmez.
 
 ## Mobil ve klavye kullanımı
 

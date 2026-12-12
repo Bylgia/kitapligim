@@ -1,13 +1,14 @@
 {
   "name": "kitapligim",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "playwright test"
+    "test": "playwright test",
+    "screenshots": "node scripts/capture-screenshots.mjs"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"

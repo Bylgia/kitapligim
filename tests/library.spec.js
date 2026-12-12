@@ -1,5 +1,10 @@
 import { test, expect } from '@playwright/test';
 
+// CRUD testleri dış servise bağımlı değil; gerçek kapak entegrasyonu ayrı doğrulanır.
+test.beforeEach(async ({ page }) => {
+  await page.route('https://openlibrary.org/search.json**', (route) => route.fulfill({ json: { docs: [] } }));
+});
+
 test('kitap ekleme, düzenleme, arama, filtre, kalıcılık ve silme', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));

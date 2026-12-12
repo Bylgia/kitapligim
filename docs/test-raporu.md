@@ -1,21 +1,21 @@
 # Test raporu
 
-Sürüm: **1.0.0** · Doğrulama tarihi: **11 Aralık 2026**
+Sürüm: **1.1.0** · Doğrulama tarihi: **12 Aralık 2026**
 
 ## Ortam ve yöntem
 
 - Node.js 22.15.1, Vite 8.4.2, Playwright 1.66.0, Microsoft Edge.
 - `npm run build` ile `dist` üretildi.
-- Dört Playwright senaryosu, Vite preview üzerinden **üretim dosyalarına** karşı çalıştırıldı.
+- 11 Playwright senaryosu, Vite preview üzerinden **üretim dosyalarına** karşı çalıştırıldı. Dış API/görsel yanıtları testlerde kontrollü taklitlerle doğrulandı; gerçek kapak servisi ayrıca tarayıcıda sınandı.
 - Testlerde geçici tarayıcı profilleri ve örnek kitaplar kullanıldı; kişisel tarayıcı kayıtlarına erişilmedi.
 
 ## Sonuç
 
-**4 test başarılı, 0 başarısız.** Derleme başarılı.
+**11 test başarılı, 0 başarısız.** Derleme başarılı.
 
 ## Canlı yayın doğrulaması
 
-11 Aralık 2026 tarihinde [canlı Netlify sitesi](https://kitapligim-bylgia.netlify.app/) üzerinde aynı dört senaryo tekrar çalıştırıldı: **4 başarılı, 0 başarısız**. Site giriş yapmadan erişilebilir ve ana sayfa HTTP 200 yanıtı veriyor. Senaryolar yeni ve geçici tarayıcı profilleri kullanır; gerçek kullanıcı kayıtlarını değiştirmez.
+1.0.0 sürümünün dört canlı testi 11 Aralık 2026'da geçmişti. 1.1.0 sürümünün canlı kontrolü yeni deploy sonrasında kaydedilecektir. Senaryolar geçici tarayıcı profilleri kullanır; gerçek kullanıcı kayıtlarını değiştirmez.
 
 | Senaryo | Doğrulanan davranış |
 | --- | --- |
@@ -23,10 +23,17 @@ Sürüm: **1.0.0** · Doğrulama tarihi: **11 Aralık 2026**
 | Puanlama ve önceki kayıtlar | Puan alanı olmayan üç eski kitabın açılması; isteğe bağlı kaydetme; 1-5 yıldız seçme, değiştirme, kaldırma; puanın yenileme sonrası korunması; Bitirdim dışındaki duruma geçince kaldırılması |
 | Bozuk kayıt | Geçersiz LocalStorage verisinde hata gösterilmesi ve mevcut verinin üzerine yazılmaması |
 | Yazma hatası | Depolama başarısızlığında hata gösterilmesi; başarı mesajı veya kaydedilmemiş kitap gösterilmemesi |
+| Kapak bulma ve önbellek | Eski kitapta kapak bulunması, yenilemede önbellekten açılması, ad değişince yeni arama; bozuk önbelleğe rağmen kitapların açılması |
+| Katalog eşleşmesi | Sonuç yokken ve başka başlıklı kitap döndüğünde görsel gösterilmemesi |
+| Servis hataları | HTTP 503 ve çevrimdışı hatasında çizimle devam etme, yeniden aramayla toparlanma |
+| Görsel hatası | 404 kapak adresinde kırık resim yerine çizim; puanlamanın çalışmaya devam etmesi |
+| İstek sırası | Aynı iki kitap için tek arama; farklı kitap aramalarının en az 1 saniye arayla başlaması |
 
 Mevcut senaryolar ayrıca raf sekmelerini, üst menüden forma odaklanmayı, 390 piksel mobil genişlikte yatay taşma olmamasını ve CRUD sırasında JavaScript çalışma hatası oluşmamasını kontrol eder.
 
 Masaüstü ve mobil ekranlar görsel olarak incelendi; yıldız seçimi klavyeyle de denendi. Koyu tema ve kapak düzeni için [masaüstü](yeni-tasarim.png) ve [mobil](puanlama-mobil.png) örnekleri mevcuttur.
+
+Gerçek servisle yerel tarayıcı doğrulamasında 8 örnek kitaptan 7'sinin kapağı yüklendi; Satranç için katalogda görsel bulunamadı ve çizim gösterildi. Bu, tüm kitaplarda kapak bulunacağı anlamına gelmez. Gerçek kapaklar doğrudan Open Library üzerinden yüklendi; test görselleri teslim ekranlarında kullanılmadı.
 
 ## Tekrar çalıştırma
 

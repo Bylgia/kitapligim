@@ -1,13 +1,10 @@
 import { BOOK_STATUSES } from '../Interfaces/book';
+import BookCover from './BookCover';
 
 export default function BookCard({ book, onEdit, onDelete }) {
-  // Aynı kitap adı her zaman aynı kapak düzenini alır; okuma durumu kapağı değiştirmez.
-  const coverVariant = [...book.title].reduce((hash, letter) => hash + letter.codePointAt(0), 0) % 6;
   return (
     <article className="book-card">
-      <div className={`book-cover cover-${coverVariant}`} aria-hidden="true">
-        <span className="cover-author">{book.author}</span><strong>{book.title}</strong><span className="cover-art" /><small>KİTAPLIK KOLEKSİYONU</small>
-      </div>
+      <BookCover key={JSON.stringify([book.title, book.author])} book={book} />
       <div className="book-info">
         <span className={`badge ${book.status}`}>{BOOK_STATUSES[book.status]}</span>
         <h3>{book.title}</h3>

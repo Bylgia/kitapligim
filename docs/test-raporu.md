@@ -15,7 +15,7 @@ Sürüm: **1.1.0** · Doğrulama tarihi: **12 Aralık 2026**
 
 ## Canlı yayın doğrulaması
 
-1.0.0 sürümünün dört canlı testi 11 Aralık 2026'da geçmişti. 1.1.0 sürümünün canlı kontrolü yeni deploy sonrasında kaydedilecektir. Senaryolar geçici tarayıcı profilleri kullanır; gerçek kullanıcı kayıtlarını değiştirmez.
+12 Aralık 2026 tarihinde [canlı Netlify sitesi](https://kitapligim-bylgia.netlify.app/) üzerinde 1.1.0 sürümünün 11 senaryosu tekrar çalıştırıldı: **11 başarılı, 0 başarısız**. Site giriş yapmadan açılıyor. Kapak hata senaryolarında dış yanıtlar taklit edildi; gerçek Open Library araması ve görselleri ayrıca canlı sitede ekran görüntüleri hazırlanırken kontrol edildi. Senaryolar geçici tarayıcı profilleri kullanır; gerçek kullanıcı kayıtlarını değiştirmez.
 
 | Senaryo | Doğrulanan davranış |
 | --- | --- |
